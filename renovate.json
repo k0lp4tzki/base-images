@@ -1,0 +1,19 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "packageRules": [
+    {
+      "description": "Neuer Digest = offizielles Image wurde gepatcht. Ohne Rückfrage übernehmen, sobald der Build-Check grün ist.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["digest", "patch"],
+      "automerge": true
+    },
+    {
+      "description": "Keine Versionssprünge (z. B. Python 3.13 -> 3.14, PostgreSQL 16 -> 17). Eine neue Version legst du bei Bedarf als eigenen Ordner an.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "major"],
+      "enabled": false
+    }
+  ],
+  "schedule": ["before 6am on monday"]
+}

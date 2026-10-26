@@ -1,0 +1,9 @@
+# Dieses Git-Sync-Projekt in Arcane GESTOPPT lassen; es dient nur als Quelle
+# für die Image-Builds (ein Build pro Ordner).
+# pullImageAfterSync und redeployAfterSync aus.
+name: base-images-source
+services:
+  source-placeholder:
+    image: busybox:1.37.0
+    command: ["true"]
+    restart: "no"
